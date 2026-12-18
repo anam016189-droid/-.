@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#09291e" />
+  <title>যাকাত হিসাব — প্রস্তুতকারক: এনামুল হাসান</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #051812;
+      --bg-emerald: #0b3325;
+      --bg-emerald-2: #124936;
+      --gold-1: #fff1b8;
+      --gold-2: #e7c067;
+      --gold-3: #b3832b;
+      --text-main: #f7f3e8;
+      --text-soft: #d9d1bc;
+      --border-gold: rgba(231, 192, 103, 0.55);
+      --glow-gold: 0 0 24px rgba(231, 192, 103, 0.28);
+      --shadow-card: 0 22px 55px rgba(0, 0, 0, 0.45);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      background:
+        radial-gradient(circle at 50% 12%, rgba(36, 134, 98, 0.28), transparent 46%),
+        radial-gradient(circle at 15% 85%, rgba(231, 192, 103, 0.12), transparent 38%),
+        linear-gradient(165deg, var(--bg-deep) 0%, var(--bg-emerald) 52%, #072219 100%);
+      color: var(--text-main);
+      font-family: 'Hind Siliguri', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .page-shell {
+      position: relative;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 64px;
+    }
+
+    /* Top bar with corner circular glowing logo + title pill */
+    .top-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .logo-orbit {
+      position: relative;
+      width: 68px;
+      height: 68px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 0 26px rgba(231, 192, 103, 0.35), inset 0 0 12px rgba(255, 241, 184, 0.22);
+      background: radial-gradient(circle at 35% 30%, #195b43, #071f17 75%);
+    }
+
+    .logo-orbit::before {
+      content: "";
+      position: absolute;
+      inset: -4px;
+      border-radius: 50%;
+      border: 2px dashed rgba(242, 206, 118, 0.85);
+      animation: orbitSpin 16s linear infinite;
+    }
+
+    .logo-orbit img,
+    .logo-orbit svg {
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      z-index: 1;
+    }
+
+    @keyframes orbitSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .title-pill {
+      position: relative;
+      padding: 12px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, rgba(16, 62, 46, 0.92), rgba(7, 30, 22, 0.95));
+      border: 1.5px solid var(--border-gold);
+      box-shadow: var(--glow-gold), var(--shadow-card);
+      font-size: clamp(1.05rem, 2.2vw, 1.4rem);
+      font-weight: 700;
+      color: var(--gold-1);
+      letter-spacing: 0.2px;
+      text-align: center;
+    }
+
+    /* Marquee headline */
+    .marquee-wrap {
+      overflow: hidden;
+      border-radius: 999px;
+      border: 1px solid rgba(231, 192, 103, 0.35);
+      background: rgba(5, 25, 18, 0.72);
+      padding: 10px 0;
+      margin: 0 auto 34px;
+      max-width: 920px;
+      box-shadow: inset 0 0 18px rgba(0, 0, 0, 0.35);
+    }
+
+    .marquee-track {
+      display: inline-flex;
+      white-space: nowrap;
+      gap: 48px;
+      animation: marqueeSlide 22s linear infinite;
+      color: var(--gold-2);
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    @keyframes marqueeSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Infographic circular nodes */
+    .nodes-row {
+      display: grid;
+      gap: 24px;
+      justify-items: center;
+      margin-bottom: 34px;
+    }
+
+    .nodes-row.top-nodes {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      max-width: 760px;
+      margin-inline: auto;
+    }
+
+    .nodes-row.bottom-nodes {
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    }
+
+    .info-node {
+      position: relative;
+      width: 248px;
+      min-height: 248px;
+      border-radius: 50%;
+      padding: 28px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 25%, rgba(36, 128, 94, 0.35), rgba(6, 27, 20, 0.94) 72%);
+      border: 1.5px solid var(--border-gold);
+      box-shadow: var(--glow-gold), var(--shadow-card);
+      transition: transform 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .info-node::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border-radius: 50%;
+      border: 1px dashed rgba(231, 192, 103, 0.45);
+      animation: orbitSpin 32s linear infinite;
+      pointer-events: none;
+    }
+
+    .info-node:hover {
+      transform: translateY(-5px) scale(1.015);
+      box-shadow: 0 0 34px rgba(231, 192, 103, 0.42), var(--shadow-card);
+    }
+
+    .node-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      margin-bottom: 12px;
+      font-weight: 700;
+      color: #072219;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      box-shadow: 0 0 14px rgba(231, 192, 103, 0.45);
+    }
+
+    .node-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--gold-1);
+      line-height: 1.45;
+      margin-bottom: 8px;
+    }
+
+    .node-desc {
+      font-size: 0.9rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    /* Central card with traveling golden border */
+    .center-card-wrap {
+      position: relative;
+      max-width: 780px;
+      margin: 0 auto 38px;
+      border-radius: 26px;
+      padding: 2px;
+      background: linear-gradient(120deg, var(--gold-3), var(--gold-1), var(--gold-2), var(--gold-3));
+      box-shadow: 0 0 38px rgba(231, 192, 103, 0.25), var(--shadow-card);
+    }
+
+    .center-card {
+      border-radius: 24px;
+      padding: 32px 26px;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(28, 114, 83, 0.35), transparent 60%),
+        linear-gradient(180deg, #0b3325 0%, #061e16 100%);
+    }
+
+    .center-card h2 {
+      font-size: clamp(1.3rem, 2.6vw, 1.85rem);
+      color: var(--gold-1);
+      margin-bottom: 12px;
+    }
+
+    .center-card p {
+      color: var(--text-soft);
+      max-width: 600px;
+      margin: 0 auto 22px;
+      line-height: 1.65;
+      font-size: 1rem;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #072219;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2), var(--gold-3));
+      box-shadow: 0 8px 26px rgba(231, 192, 103, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .cta-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 32px rgba(231, 192, 103, 0.5);
+    }
+
+    .cta-plus {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: rgba(7, 34, 25, 0.16);
+      font-size: 1.2rem;
+      line-height: 1;
+    }
+
+    /* Calculator modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 11, 8, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 480px;
+      border-radius: 22px;
+      padding: 26px 24px;
+      background: linear-gradient(170deg, #0e3d2d, #061e16);
+      border: 1.5px solid var(--border-gold);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+    }
+
+    .modal-head h3 {
+      color: var(--gold-1);
+      font-size: 1.25rem;
+    }
+
+    .close-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--gold-1);
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .field-group {
+      margin-bottom: 14px;
+    }
+
+    .field-group label {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--text-soft);
+      font-size: 0.95rem;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(231, 192, 103, 0.4);
+      background: rgba(4, 19, 14, 0.85);
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .calc-submit {
+      width: 100%;
+      padding: 12px;
+      border-radius: 12px;
+      border: none;
+      margin-top: 6px;
+      background: linear-gradient(135deg, var(--gold-1), var(--gold-2));
+      color: #072219;
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .result-box {
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 14px;
+      background: rgba(231, 192, 103, 0.1);
+      border: 1px solid rgba(231, 192, 103, 0.4);
+      text-align: center;
+    }
+
+    .result-box .label {
+      color: var(--text-soft);
+      font-size: 0.92rem;
+    }
+
+    .result-box .amount {
+      color: var(--gold-1);
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-top: 4px;
+    }
+  </style>
+</head>
+<body>
+  <div class="page-shell">
+    <header class="top-header">
+      <div class="logo-orbit" aria-label="যাকাত লোগো">
+        <img
+          src="./icons/icon-512x512.png"
+          alt="যাকাত লোগো"
+          onerror="this.style.display='none'; document.getElementById('logoFallback').style.display='block';"
+        />
+        <svg id="logoFallback" style="display:none" viewBox="0 0 100 100" role="img" aria-label="যাকাত লোগো">
+          <defs>
+            <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fff1b8" />
+              <stop offset="50%" stop-color="#e7c067" />
+              <stop offset="100%" stop-color="#a87622" />
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="47" fill="#0b3828" stroke="url(#goldGrad)" stroke-width="4" />
+          <path d="M62 24a26 26 0 1 0 14 48 22 22 0 1 1-14-48z" fill="url(#goldGrad)" />
+          <rect x="28" y="54" width="44" height="24" rx="5" fill="#12553d" stroke="url(#goldGrad)" stroke-width="2.5" />
+          <line x1="28" y1="63" x2="72" y2="63" stroke="url(#goldGrad)" stroke-width="2.5" />
+        </svg>
+      </div>
+      <div class="title-pill">যাকাত হিসাব — প্রস্তুতকারক: এনামুল হাসান</div>
+    </header>
+
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span>যাকাত হকদারের অধিকার, উপযুক্ত ব্যক্তির হাতে পৌঁছে দেওয়া আপনার দায়িত্ব</span>
+        <span>•</span>
+        <span>নিসাব পরিমাণ সম্পদের ২.৫% যাকাত নির্ভুলভাবে হিসাব করুন</span>
+        <span>•</span>
+        <span>যাকাত হকদারের অধিকার, উপযুক্ত ব্যক্তির হাতে পৌঁছে দেওয়া আপনার দায়িত্ব</span>
+        <span>•</span>
+        <span>নিসাব পরিমাণ সম্পদের ২.৫% যাকাত নির্ভুলভাবে হিসাব করুন</span>
+      </div>
+    </div>
+
+    <section class="nodes-row top-nodes">
+      <article class="info-node">
+        <div class="node-badge">১</div>
+        <h3 class="node-title">হিসাব করে যাকাত দিন</h3>
+        <p class="node-desc">নগদ অর্থ, স্বর্ণ-রৌপ্য ও সঞ্চয়ের সঠিক হিসাব মিলিয়ে ২.৫% যাকাত নির্ধারণ করুন।</p>
+      </article>
+      <article class="info-node">
+        <div class="node-badge">২</div>
+        <h3 class="node-title">আপনার চারপাশের উপযুক্ত ব্যক্তিকে খোঁজ করুন</h3>
+        <p class="node-desc">আত্মীয়-স্বজন ও প্রতিবেশীদের মধ্যে প্রকৃত হকদারদের অগ্রাধিকার দিন।</p>
+      </article>
+    </section>
+
+    <section class="center-card-wrap">
+      <div class="center-card">
+        <h2>আপনি যাকাত দেওয়ার জন্য প্রস্তুতি নিচ্ছেন তো?</h2>
+        <p>
+          সহজ ও দ্রুত যাকাত ক্যালকুলেটরের মাধ্যমে আপনার মোট সম্পদ থেকে ঋণ বাদ দিয়ে নিট যাকাতযোগ্য সম্পদের ২.৫% হিসাব করুন।
+        </p>
+        <button type="button" class="cta-btn" id="openCalcBtn">
+          <span class="cta-plus">+</span>
+          <span>যাকাত প্রস্তুতকারী: এখানে যান</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="nodes-row bottom-nodes">
+      <article class="info-node">
+        <div class="node-badge">৩</div>
+        <h3 class="node-title">অভাবী কিন্তু হাত পাতে না এমন ব্যক্তিকে নির্বাচন করুন</h3>
+        <p class="node-desc">আত্মমর্যাদার কারণে যারা প্রকাশ্যে সাহায্য চান না, তাদের খোঁজ নিন।</p>
+      </article>
+      <article class="info-node">
+        <div class="node-badge">৪</div>
+        <h3 class="node-title">সঠিক ও বিশ্বস্ত ব্যক্তির হাতে যাকাত দিন</h3>
+        <p class="node-desc">আমানতদার ব্যক্তি বা প্রতিষ্ঠানের মাধ্যমে যাকাত বণ্টন নিশ্চিত করুন।</p>
+      </article>
+      <article class="info-node">
+        <div class="node-badge">৫</div>
+        <h3 class="node-title">যার মধ্যে একত্রে অনেকগুলো খাত রয়েছে তাকে যাকাত দিন</h3>
+        <p class="node-desc">একজন স্বাবলম্বী হওয়ার মতো উপযুক্ত ব্যক্তিকে দিলে একাধিক প্রয়োজন পূরণ হতে পারে।</p>
+      </article>
+    </section>
+  </div>
+
+  <div class="modal-backdrop" id="calcModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 id="modalTitle">যাকাত ক্যালকুলেটর (২.৫%)</h3>
+        <button type="button" class="close-btn" id="closeCalcBtn" aria-label="বন্ধ করুন">&times;</button>
+      </div>
+      <form id="zakatForm">
+        <div class="field-group">
+          <label for="cash">নগদ অর্থ ও ব্যাংক ব্যালেন্স</label>
+          <input type="number" id="cash" min="0" step="any" value="0" />
+        </div>
+        <div class="field-group">
+          <label for="goldSilver">স্বর্ণ, রৌপ্য ও বিনিয়োগের মূল্য</label>
+          <input type="number" id="goldSilver" min="0" step="any" value="0" />
+        </div>
+        <div class="field-group">
+          <label for="debt">বাদযোগ্য ঋণ / বকেয়া</label>
+          <input type="number" id="debt" min="0" step="any" value="0" />
+        </div>
+        <button type="submit" class="calc-submit">যাকাত হিসাব করুন</button>
+      </form>
+      <div class="result-box">
+        <div class="label">প্রদেয় যাকাত (২.৫%)</div>
+        <div class="amount" id="zakatResult">৳ ০.০০</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const openBtn = document.getElementById('openCalcBtn');
+    const closeBtn = document.getElementById('closeCalcBtn');
+    const modal = document.getElementById('calcModal');
+    const form = document.getElementById('zakatForm');
+    const resultEl = document.getElementById('zakatResult');
+
+    openBtn.addEventListener('click', () => modal.classList.add('open'));
+    closeBtn.addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.classList.remove('open');
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const cash = parseFloat(document.getElementById('cash').value) || 0;
+      const goldSilver = parseFloat(document.getElementById('goldSilver').value) || 0;
+      const debt = parseFloat(document.getElementById('debt').value) || 0;
+      const netAsset = Math.max(0, cash + goldSilver - debt);
+      const zakat = netAsset * 0.025;
+      resultEl.textContent = '৳ ' + zakat.toLocaleString('bn-BD', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+    });
+  </script>
+</body>
+</html>
